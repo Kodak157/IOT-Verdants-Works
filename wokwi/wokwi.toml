@@ -1,0 +1,6 @@
+[env]
+wokwi-cli-version = ">=0.15.0"
+
+[[hardware]]
+version = "1"
+uf2 = "https://github.com/micropython/micropython/releases/download/v1.21.0/micropython-1.21.0-esp32.bin"

@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "author": "VerdantWorks IoT — Domain 1: Machine Health & Predictive Maintenance",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "wokwi-esp32-devkit-v1",
+      "id": "esp",
+      "top": 0, "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-dht22",
+      "id": "dht1",
+      "top": -140, "left": 200,
+      "attrs": {},
+      "notes": "Temperature proxy — maps to industrial bearing/motor temperature sensor"
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot1",
+      "top": 120, "left": 200,
+      "attrs": { "value": "45" },
+      "notes": "Vibration amplitude proxy — maps to industrial accelerometer (g)"
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot2",
+      "top": 240, "left": 200,
+      "attrs": { "value": "55" },
+      "notes": "Phase current proxy — maps to industrial CT sensor (A)"
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_red",
+      "top": -100, "left": -140,
+      "attrs": { "color": "red" },
+      "notes": "WARNING/CRITICAL actuator — illuminates on threshold breach"
+    },
+    {
+      "type": "wokwi-led",
+      "id": "led_green",
+      "top": -40, "left": -140,
+      "attrs": { "color": "green" },
+      "notes": "NORMAL status indicator — on when all channels within limits"
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": 80, "left": -150,
+      "attrs": {},
+      "notes": "CRITICAL alarm — activated at 50% duty cycle on critical breach"
+    }
+  ],
+  "connections": [
+    ["esp:3V3",   "dht1:VCC",     "red",   ["h0"]],
+    ["esp:GND.1", "dht1:GND",     "black", ["h0"]],
+    ["esp:D15",   "dht1:SDA",     "green", ["h0"]],
+
+    ["esp:3V3",   "pot1:VCC",     "red",   ["h0"]],
+    ["esp:GND.1", "pot1:GND",     "black", ["h0"]],
+    ["esp:D34",   "pot1:SIG",     "green", ["h0"]],
+
+    ["esp:3V3",   "pot2:VCC",     "red",   ["h0"]],
+    ["esp:GND.1", "pot2:GND",     "black", ["h0"]],
+    ["esp:D35",   "pot2:SIG",     "green", ["h0"]],
+
+    ["esp:D2",    "led_red:A",    "red",   ["h0"]],
+    ["esp:GND.1", "led_red:C",    "black", ["h0"]],
+
+    ["esp:D19",   "led_green:A",  "green", ["h0"]],
+    ["esp:GND.1", "led_green:C",  "black", ["h0"]],
+
+    ["esp:D18",   "bz1:1",        "orange", ["h0"]],
+    ["esp:GND.1", "bz1:2",        "black",  ["h0"]]
+  ],
+  "dependencies": {}
+}
