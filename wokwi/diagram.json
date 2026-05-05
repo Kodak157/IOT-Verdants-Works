@@ -1,78 +1,145 @@
 {
   "version": 1,
-  "author": "VerdantWorks IoT — Domain 1: Machine Health & Predictive Maintenance",
+  "author": "VerdantWorks IoT — All 4 Domains",
   "editor": "wokwi",
   "parts": [
     {
-      "type": "wokwi-esp32-devkit-v1",
+      "type": "board-esp32-devkit-c-v4",
       "id": "esp",
-      "top": 0, "left": 0,
-      "attrs": {}
+      "top": 200,
+      "left": 150,
+      "attrs": { "env": "micropython-20231227-v1.22.0" }
     },
-    {
-      "type": "wokwi-dht22",
-      "id": "dht1",
-      "top": -140, "left": 200,
-      "attrs": {},
-      "notes": "Temperature proxy — maps to industrial bearing/motor temperature sensor"
-    },
-    {
-      "type": "wokwi-potentiometer",
-      "id": "pot1",
-      "top": 120, "left": 200,
-      "attrs": { "value": "45" },
-      "notes": "Vibration amplitude proxy — maps to industrial accelerometer (g)"
-    },
-    {
-      "type": "wokwi-potentiometer",
-      "id": "pot2",
-      "top": 240, "left": 200,
-      "attrs": { "value": "55" },
-      "notes": "Phase current proxy — maps to industrial CT sensor (A)"
-    },
-    {
-      "type": "wokwi-led",
-      "id": "led_red",
-      "top": -100, "left": -140,
-      "attrs": { "color": "red" },
-      "notes": "WARNING/CRITICAL actuator — illuminates on threshold breach"
-    },
-    {
-      "type": "wokwi-led",
-      "id": "led_green",
-      "top": -40, "left": -140,
-      "attrs": { "color": "green" },
-      "notes": "NORMAL status indicator — on when all channels within limits"
-    },
-    {
-      "type": "wokwi-buzzer",
-      "id": "bz1",
-      "top": 80, "left": -150,
-      "attrs": {},
-      "notes": "CRITICAL alarm — activated at 50% duty cycle on critical breach"
-    }
+
+    { "type": "wokwi-ssd1306",       "id": "oled",    "top": 60,   "left": 110,  "attrs": { "i2cAddress": "0x3c" }, "notes": "OLED — SDA=21 SCL=22" },
+
+    { "type": "wokwi-mpu6050",       "id": "mpu",     "top": -80,  "left": -200, "attrs": {}, "notes": "D1 Vibration — SDA=21 SCL=22" },
+    { "type": "wokwi-ds18b20",       "id": "ds18",    "top": -80,  "left": -60,  "attrs": {}, "notes": "D1 Machine temp — GPIO15" },
+    { "type": "wokwi-resistor",      "id": "r_ds18",  "top": -100, "left": 60,   "attrs": { "value": "4700", "label": "4.7k" }, "notes": "DS18B20 pullup" },
+
+    { "type": "wokwi-potentiometer", "id": "pot1",    "top": 60,   "left": -200, "attrs": { "value": "45" }, "notes": "D1 Current proxy — GPIO34" },
+    { "type": "wokwi-potentiometer", "id": "pot2",    "top": 180,  "left": -200, "attrs": { "value": "55" }, "notes": "D1 RPM proxy — GPIO35" },
+    { "type": "wokwi-potentiometer", "id": "pot3",    "top": 300,  "left": -200, "attrs": { "value": "35" }, "notes": "D1 Load proxy — GPIO32" },
+    { "type": "wokwi-potentiometer", "id": "pot4",    "top": 420,  "left": -200, "attrs": { "value": "60" }, "notes": "D1 Pressure proxy — GPIO33" },
+
+    { "type": "wokwi-dht22",         "id": "dht2",    "top": -80,  "left": 480,  "attrs": {}, "notes": "D2 Ambient temp+humidity — GPIO4" },
+    { "type": "wokwi-buzzer",        "id": "bz1",     "top": 20,   "left": 500,  "attrs": {}, "notes": "D2 Alert buzzer — GPIO18" },
+    { "type": "wokwi-potentiometer", "id": "pot5",    "top": 120,  "left": 500,  "attrs": { "value": "30" }, "notes": "D2 CO2 proxy — GPIO25" },
+    { "type": "wokwi-potentiometer", "id": "pot6",    "top": 240,  "left": 500,  "attrs": { "value": "40" }, "notes": "D2 Noise proxy — GPIO26" },
+    { "type": "wokwi-potentiometer", "id": "pot7",    "top": 360,  "left": 500,  "attrs": { "value": "20" }, "notes": "D2 Gas proxy — GPIO27" },
+
+    { "type": "wokwi-potentiometer", "id": "pot8",    "top": 540,  "left": -200, "attrs": { "value": "50" }, "notes": "D3 Power kW proxy — GPIO36(VP)" },
+    { "type": "wokwi-potentiometer", "id": "pot9",    "top": 660,  "left": -200, "attrs": { "value": "60" }, "notes": "D3 Water flow proxy — GPIO39(VN)" },
+
+    { "type": "wokwi-potentiometer", "id": "pot10",   "top": 480,  "left": 500,  "attrs": { "value": "70" }, "notes": "D4 Conveyor speed proxy — GPIO13" },
+    { "type": "wokwi-potentiometer", "id": "pot11",   "top": 600,  "left": 500,  "attrs": { "value": "50" }, "notes": "D4 Product weight proxy — GPIO14" },
+    { "type": "wokwi-hc-sr04",      "id": "hcsr",    "top": 720,  "left": 440,  "attrs": {}, "notes": "D4 Object detect — TRIG=5 ECHO=19" },
+
+    { "type": "wokwi-led",          "id": "led1",    "top": 500,  "left": 70,   "attrs": { "color": "blue"   }, "notes": "D1 status — GPIO2" },
+    { "type": "wokwi-resistor",     "id": "r_led1",  "top": 556,  "left": 38.4, "attrs": { "value": "1000" } },
+    { "type": "wokwi-led",          "id": "led2",    "top": 500,  "left": 110,  "attrs": { "color": "green"  }, "notes": "D2 status — GPIO23" },
+    { "type": "wokwi-resistor",     "id": "r_led2",  "top": 556,  "left": 78.4, "attrs": { "value": "1000" } },
+    { "type": "wokwi-led",          "id": "led3",    "top": 500,  "left": 150,  "attrs": { "color": "yellow" }, "notes": "D3 status — GPIO16" },
+    { "type": "wokwi-resistor",     "id": "r_led3",  "top": 556,  "left": 118.4,"attrs": { "value": "1000" } },
+    { "type": "wokwi-led",          "id": "led4",    "top": 500,  "left": 190,  "attrs": { "color": "red"    }, "notes": "D4 status — GPIO17" },
+    { "type": "wokwi-resistor",     "id": "r_led4",  "top": 556,  "left": 158.4,"attrs": { "value": "1000" } },
+
+    { "type": "wokwi-pushbutton",   "id": "rst_btn", "top": 780,  "left": 140,  "attrs": {}, "notes": "MASTER RESET — EN" }
   ],
   "connections": [
-    ["esp:3V3",   "dht1:VCC",     "red",   ["h0"]],
-    ["esp:GND.1", "dht1:GND",     "black", ["h0"]],
-    ["esp:D15",   "dht1:SDA",     "green", ["h0"]],
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
 
-    ["esp:3V3",   "pot1:VCC",     "red",   ["h0"]],
-    ["esp:GND.1", "pot1:GND",     "black", ["h0"]],
-    ["esp:D34",   "pot1:SIG",     "green", ["h0"]],
+    ["esp:3V3",  "oled:VCC",  "red",    ["h0"]],
+    ["esp:GND.1","oled:GND",  "black",  ["h0"]],
+    ["esp:21",   "oled:SDA",  "blue",   ["h0"]],
+    ["esp:22",   "oled:SCL",  "yellow", ["h0"]],
 
-    ["esp:3V3",   "pot2:VCC",     "red",   ["h0"]],
-    ["esp:GND.1", "pot2:GND",     "black", ["h0"]],
-    ["esp:D35",   "pot2:SIG",     "green", ["h0"]],
+    ["esp:3V3",  "mpu:VCC",   "red",    ["h0"]],
+    ["esp:GND.1","mpu:GND",   "black",  ["h0"]],
+    ["esp:21",   "mpu:SDA",   "blue",   ["h0"]],
+    ["esp:22",   "mpu:SCL",   "yellow", ["h0"]],
 
-    ["esp:D2",    "led_red:A",    "red",   ["h0"]],
-    ["esp:GND.1", "led_red:C",    "black", ["h0"]],
+    ["esp:3V3",  "ds18:VCC",  "red",    ["h0"]],
+    ["esp:GND.1","ds18:GND",  "black",  ["h0"]],
+    ["esp:15",   "ds18:DQ",   "green",  ["h0"]],
+    ["esp:3V3",  "r_ds18:1",  "red",    ["h0"]],
+    ["r_ds18:2", "ds18:DQ",   "white",  ["h0"]],
 
-    ["esp:D19",   "led_green:A",  "green", ["h0"]],
-    ["esp:GND.1", "led_green:C",  "black", ["h0"]],
+    ["esp:3V3",  "pot1:VCC",  "red",    ["h0"]],
+    ["esp:GND.2","pot1:GND",  "black",  ["h0"]],
+    ["esp:34",   "pot1:SIG",  "green",  ["h0"]],
 
-    ["esp:D18",   "bz1:1",        "orange", ["h0"]],
-    ["esp:GND.1", "bz1:2",        "black",  ["h0"]]
+    ["esp:3V3",  "pot2:VCC",  "red",    ["h0"]],
+    ["esp:GND.2","pot2:GND",  "black",  ["h0"]],
+    ["esp:35",   "pot2:SIG",  "green",  ["h0"]],
+
+    ["esp:3V3",  "pot3:VCC",  "red",    ["h0"]],
+    ["esp:GND.2","pot3:GND",  "black",  ["h0"]],
+    ["esp:32",   "pot3:SIG",  "green",  ["h0"]],
+
+    ["esp:3V3",  "pot4:VCC",  "red",    ["h0"]],
+    ["esp:GND.2","pot4:GND",  "black",  ["h0"]],
+    ["esp:33",   "pot4:SIG",  "green",  ["h0"]],
+
+    ["esp:3V3",  "dht2:VCC",  "red",    ["h0"]],
+    ["esp:GND.3","dht2:GND",  "black",  ["h0"]],
+    ["esp:4",    "dht2:SDA",  "cyan",   ["h0"]],
+
+    ["esp:18",   "bz1:1",     "orange", ["h0"]],
+    ["esp:GND.3","bz1:2",     "black",  ["h0"]],
+
+    ["esp:3V3",  "pot5:VCC",  "red",    ["h0"]],
+    ["esp:GND.3","pot5:GND",  "black",  ["h0"]],
+    ["esp:25",   "pot5:SIG",  "cyan",   ["h0"]],
+
+    ["esp:3V3",  "pot6:VCC",  "red",    ["h0"]],
+    ["esp:GND.3","pot6:GND",  "black",  ["h0"]],
+    ["esp:26",   "pot6:SIG",  "cyan",   ["h0"]],
+
+    ["esp:3V3",  "pot7:VCC",  "red",    ["h0"]],
+    ["esp:GND.3","pot7:GND",  "black",  ["h0"]],
+    ["esp:27",   "pot7:SIG",  "cyan",   ["h0"]],
+
+    ["esp:3V3",  "pot8:VCC",  "red",    ["h0"]],
+    ["esp:GND.4","pot8:GND",  "black",  ["h0"]],
+    ["esp:36",   "pot8:SIG",  "purple", ["h0"]],
+
+    ["esp:3V3",  "pot9:VCC",  "red",    ["h0"]],
+    ["esp:GND.4","pot9:GND",  "black",  ["h0"]],
+    ["esp:39",   "pot9:SIG",  "purple", ["h0"]],
+
+    ["esp:3V3",  "pot10:VCC", "red",    ["h0"]],
+    ["esp:GND.4","pot10:GND", "black",  ["h0"]],
+    ["esp:13",   "pot10:SIG", "magenta",["h0"]],
+
+    ["esp:3V3",  "pot11:VCC", "red",    ["h0"]],
+    ["esp:GND.4","pot11:GND", "black",  ["h0"]],
+    ["esp:14",   "pot11:SIG", "magenta",["h0"]],
+
+    ["esp:3V3",  "hcsr:VCC",  "red",    ["h0"]],
+    ["esp:GND.4","hcsr:GND",  "black",  ["h0"]],
+    ["esp:5",    "hcsr:TRIG", "orange", ["h0"]],
+    ["esp:19",   "hcsr:ECHO", "yellow", ["h0"]],
+
+    ["esp:2",    "led1:A",    "blue",   ["h0"]],
+    ["esp:GND.1","r_led1:2",  "black",  ["h0"]],
+    ["r_led1:1", "led1:C",    "black",  ["v0"]],
+
+    ["esp:23",   "led2:A",    "green",  ["h0"]],
+    ["esp:GND.1","r_led2:2",  "black",  ["h0"]],
+    ["r_led2:1", "led2:C",    "black",  ["v0"]],
+
+    ["esp:16",   "led3:A",    "yellow", ["h0"]],
+    ["esp:GND.1","r_led3:2",  "black",  ["h0"]],
+    ["r_led3:1", "led3:C",    "black",  ["v0"]],
+
+    ["esp:17",   "led4:A",    "red",    ["h0"]],
+    ["esp:GND.1","r_led4:2",  "black",  ["h0"]],
+    ["r_led4:1", "led4:C",    "black",  ["v0"]],
+
+    ["esp:EN",   "rst_btn:1.l","gray",  ["h0"]],
+    ["esp:GND.1","rst_btn:2.l","black", ["h0"]]
   ],
   "dependencies": {}
 }
